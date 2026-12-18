@@ -744,6 +744,12 @@
     renderNav(); renderStep();
   }
 
+  const FB = ((window.EB_CONFIG || {}).feedbackUrl || '').trim();
+  if (/^https:\/\//.test(FB)) {
+    $('feedback').href = FB; $('feedback').hidden = false;
+    $('feedback').onclick = () => count('feedback', true);
+  }
+
   load();
   init();
   count('/', false);

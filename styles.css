@@ -78,7 +78,7 @@ main{max-width:1240px;margin:0 auto;padding:1rem}
 .bubble::after{content:"";position:absolute;left:-9px;bottom:16px;border:10px solid transparent;border-right-color:var(--sun);border-left:0}
 
 /* Buttons */
-.btn{min-height:3.2rem;padding:.5rem 1.2rem;border-radius:14px;border:3px solid var(--ink);background:#fff;font-weight:800;cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
+.btn{color:var(--ink);min-height:3.2rem;padding:.5rem 1.2rem;border-radius:14px;border:3px solid var(--ink);background:#fff;font-weight:800;cursor:pointer;box-shadow:var(--shadow);display:inline-flex;align-items:center;justify-content:center;gap:.5rem;text-decoration:none}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.primary{background:var(--blue);color:#fff}
 .btn.primary .ic{color:#fff}
