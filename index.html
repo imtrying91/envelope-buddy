@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envelope Buddy</title>
+<meta name="claude:search" content="Envelope Buddy is a friendly, cartoon-style app for printing addresses on envelopes or address labels. You pick an envelope size, add a return address, bring in addresses from your contacts or from PDF, Word, Excel, CSV or vCard files, tick the ones you want, fix any mistakes and print. Everything is processed on your own device. It resembles a mail-merge envelope printer.">
+<meta name="description" content="Print addresses on envelopes. Your addresses never leave your device.">
+<meta name="theme-color" content="#2f7de1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Penny, the envelope mascot -->
+    <symbol id="mascot" viewBox="0 0 200 170">
+      <ellipse cx="100" cy="160" rx="70" ry="8" fill="#000" opacity=".12"/>
+      <path d="M22 70 Q4 58 10 40" stroke="#1d2b44" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="10" cy="36" r="9" fill="#ffd23f" stroke="#1d2b44" stroke-width="5"/>
+      <path d="M178 96 Q196 108 190 124" stroke="#1d2b44" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="190" cy="128" r="9" fill="#ffd23f" stroke="#1d2b44" stroke-width="5"/>
+      <rect x="20" y="30" width="160" height="118" rx="16" fill="#fff" stroke="#1d2b44" stroke-width="6"/>
+      <path d="M24 36 L100 92 L176 36" fill="#e8f1ff" stroke="#1d2b44" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="138" y="44" width="30" height="34" rx="3" fill="#ff6b6b" stroke="#1d2b44" stroke-width="4" stroke-dasharray="4 2"/>
+      <path d="M153 68 C143 60 145 52 151 53 C153 53 153 55 153 56 C153 55 153 53 155 53 C161 52 163 60 153 68Z" fill="#fff"/>
+      <circle cx="74" cy="108" r="8" fill="#1d2b44"/><circle cx="77" cy="105" r="2.5" fill="#fff"/>
+      <circle cx="122" cy="108" r="8" fill="#1d2b44"/><circle cx="125" cy="105" r="2.5" fill="#fff"/>
+      <ellipse cx="58" cy="124" rx="9" ry="5" fill="#ff9e9e"/><ellipse cx="138" cy="124" rx="9" ry="5" fill="#ff9e9e"/>
+      <path d="M86 124 Q98 138 110 124" stroke="#1d2b44" stroke-width="5" fill="#ff6b6b" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-env" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="4" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M7 13 L24 26 L41 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 48 48"><path d="M8 22 L24 9 L40 22 V40 H8Z" fill="#fff" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="27" width="8" height="13" fill="#ffd23f" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="i-people" viewBox="0 0 48 48"><circle cx="17" cy="17" r="7" fill="#ffd23f" stroke="currentColor" stroke-width="3.5"/><circle cx="33" cy="19" r="6" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M4 40 C5 29 29 29 30 40Z M28 34 C31 28 43 28 44 40 H31" fill="#fff" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="8" fill="#fff" stroke="currentColor" stroke-width="3.5"/><path d="M15 24 L22 31 L34 17" fill="none" stroke="#2bb673" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-print" viewBox="0 0 48 48"><rect x="13" y="6" width="22" height="12" fill="#fff" stroke="currentColor" stroke-width="3.5"/><rect x="5" y="17" width="38" height="17" rx="4" fill="#ffd23f" stroke="currentColor" stroke-width="3.5"/><rect x="13" y="28" width="22" height="14" fill="#fff" stroke="currentColor" stroke-width="3.5"/><circle cx="37" cy="23" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 64 64"><rect x="18" y="4" width="28" height="56" rx="6" fill="#fff" stroke="#1d2b44" stroke-width="4"/><rect x="23" y="12" width="18" height="34" rx="2" fill="#e8f1ff"/><circle cx="32" cy="24" r="5" fill="#ffd23f" stroke="#1d2b44" stroke-width="2.5"/><path d="M25 38 C26 31 38 31 39 38Z" fill="#ff6b6b" stroke="#1d2b44" stroke-width="2.5"/><circle cx="32" cy="53" r="2.5" fill="#1d2b44"/></symbol>
+    <symbol id="i-file" viewBox="0 0 64 64"><path d="M14 6 H38 L50 18 V58 H14Z" fill="#fff" stroke="#1d2b44" stroke-width="4" stroke-linejoin="round"/><path d="M38 6 V18 H50" fill="#e8f1ff" stroke="#1d2b44" stroke-width="4" stroke-linejoin="round"/><path d="M21 30 H43 M21 38 H43 M21 46 H35" stroke="#2f7de1" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="50" r="10" fill="#ffd23f" stroke="#1d2b44" stroke-width="3.5"/><path d="M48 55 V45 M44 49 L48 45 L52 49" fill="none" stroke="#1d2b44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-type" viewBox="0 0 64 64"><rect x="5" y="18" width="54" height="32" rx="6" fill="#fff" stroke="#1d2b44" stroke-width="4"/><path d="M13 28 h4 M23 28 h4 M33 28 h4 M43 28 h8 M13 36 h4 M23 36 h4 M33 36 h4 M43 36 h8 M19 43 h26" stroke="#2f7de1" stroke-width="4" stroke-linecap="round"/><path d="M40 4 L56 10 L50 16" fill="#ffd23f" stroke="#1d2b44" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 64 64"><path d="M12 52 L16 38 L44 10 L54 20 L26 48Z" fill="#ffd23f" stroke="#1d2b44" stroke-width="4" stroke-linejoin="round"/><path d="M12 52 L26 48 L16 38Z" fill="#ffe7c2" stroke="#1d2b44" stroke-width="4" stroke-linejoin="round"/><path d="M38 16 L48 26" stroke="#1d2b44" stroke-width="4"/><rect x="40" y="4" width="14" height="10" rx="3" transform="rotate(45 47 9)" fill="#ff6b6b" stroke="#1d2b44" stroke-width="4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4 L41 10 V23 C41 34 33 41 24 44 C15 41 7 34 7 23 V10Z" fill="#2bb673" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M16 24 L22 30 L33 18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg class="brand-mascot" viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg>
+    <div>
+      <h1>Envelope Buddy</h1>
+      <p class="tag">Print addresses on envelopes, the easy way</p>
+    </div>
+  </div>
+  <div class="top-tools">
+    <div class="textsize" role="group" aria-label="Text size">
+      <span>Text size</span>
+      <button type="button" data-ts="1" aria-label="Normal text">A</button>
+      <button type="button" data-ts="2" aria-label="Bigger text" class="ts2">A</button>
+      <button type="button" data-ts="3" aria-label="Biggest text" class="ts3">A</button>
+    </div>
+  </div>
+  <div class="privacy" id="privacyBar">
+    <svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>
+    <span id="privacyText">Private: your addresses stay on this device. Nothing is uploaded or kept.</span>
+  </div>
+</header>
+
+<nav class="steps" aria-label="Steps">
+  <ol id="stepNav"></ol>
+</nav>
+
+<main id="main">
+  <!-- STEP 1 -->
+  <section class="step" data-step="1" aria-labelledby="h1s">
+    <div class="buddy"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg><p class="bubble">Hi, I'm Penny! First, what are you printing on? Pick the envelope that matches yours. The size is usually printed on the box.</p></div>
+    <h2 id="h1s">Step 1: Choose your envelope</h2>
+    <div class="kind" role="radiogroup" aria-label="Print on">
+      <label class="pill"><input type="radio" name="kind" value="envelope" id="kindEnv" checked> Envelopes</label>
+      <label class="pill"><input type="radio" name="kind" value="labels" id="kindLab"> Address labels (Avery 5160, 30 per sheet)</label>
+    </div>
+    <div id="sizeGrid" class="sizes"></div>
+    <div id="customBox" class="custom" hidden>
+      <label>Width (inches) <input id="cw" type="number" step="0.125" min="3" max="15" inputmode="decimal"></label>
+      <label>Height (inches) <input id="ch" type="number" step="0.125" min="2" max="12" inputmode="decimal"></label>
+    </div>
+    <div id="labelBox" class="custom" hidden>
+      <label>Already used some labels on this sheet? Skip this many: <input id="labelSkip" type="number" min="0" max="29" value="0" inputmode="numeric"></label>
+    </div>
+    <h3>How should it look?</h3>
+    <div class="two">
+    <div class="looks">
+      <fieldset>
+        <legend>Lettering</legend>
+        <label class="pill"><input type="radio" name="font" value="friendly" checked> <span class="f-friendly">Friendly</span></label>
+        <label class="pill"><input type="radio" name="font" value="classic"> <span class="f-classic">Classic</span></label>
+        <label class="pill"><input type="radio" name="font" value="hand"> <span class="f-hand">Handwritten</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Little picture in the corner</legend>
+        <div id="decoPick" class="deco-pick"></div>
+      </fieldset>
+      <label class="switch"><input type="checkbox" id="caps"> <span>Print in CAPITAL LETTERS (the post office's favourite)</span></label>
+    </div>
+    <div class="preview-wrap"><p class="small">Your envelope will look like this:</p><div id="preview1" class="preview"></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" data-step="2" aria-labelledby="h2s" hidden>
+    <div class="buddy"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg><p class="bubble">Want your own address in the top corner? Then the post office can send it back if it gets lost. You can skip this.</p></div>
+    <h2 id="h2s">Step 2: Your return address</h2>
+    <label class="switch big"><input type="checkbox" id="useReturn" checked> <span>Print my return address on each envelope</span></label>
+    <div class="two">
+      <form id="retForm" class="fields" autocomplete="on">
+        <label>Your name <input id="r_name" autocomplete="name" placeholder="Mary and John Smith"></label>
+        <label>Street address <input id="r_street1" autocomplete="address-line1" placeholder="123 Maple Street"></label>
+        <label>Apartment, suite (optional) <input id="r_street2" autocomplete="address-line2"></label>
+        <div class="row3">
+          <label>City <input id="r_city" autocomplete="address-level2"></label>
+          <label>State <input id="r_state" autocomplete="address-level1" maxlength="20"></label>
+          <label>ZIP code <input id="r_zip" autocomplete="postal-code" inputmode="numeric"></label>
+        </div>
+        <label>Country (leave empty for USA) <input id="r_country" autocomplete="country-name"></label>
+      </form>
+      <div class="preview-wrap"><p class="small">This is how it will look:</p><div id="preview2" class="preview"></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" data-step="3" aria-labelledby="h3s" hidden>
+    <div class="buddy"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg><p class="bubble">Now let's gather the addresses! Use any of these, as many times as you like. Everything is read right here on your device.</p></div>
+    <h2 id="h3s">Step 3: Add addresses</h2>
+    <div class="tiles">
+      <button type="button" class="tile" id="btnContacts"><svg aria-hidden="true"><use href="#i-phone"/></svg><b>From my contacts</b><span id="contactsNote">Pick people from your address book</span></button>
+      <button type="button" class="tile" id="btnFile"><svg aria-hidden="true"><use href="#i-file"/></svg><b>Open a file</b><span>PDF, Word, Excel, CSV, contact card (.vcf) or text</span></button>
+      <button type="button" class="tile" id="btnPaste"><svg aria-hidden="true"><use href="#i-type"/></svg><b>Paste or type a list</b><span>Copy addresses from an email or note</span></button>
+      <button type="button" class="tile" id="btnOne"><svg aria-hidden="true"><use href="#i-pencil"/></svg><b>Add one person</b><span>Fill in a simple form</span></button>
+    </div>
+    <input type="file" id="fileIn" multiple hidden accept=".pdf,.docx,.doc,.xlsx,.xls,.ods,.csv,.tsv,.txt,.vcf,.vcard,.rtf,text/plain,text/csv,text/vcard,application/pdf">
+    <div id="drop" class="drop">Or drag files and drop them here</div>
+    <div id="pasteBox" class="paste" hidden>
+      <label for="pasteText">Paste your addresses below. Leave an empty line between people.</label>
+      <textarea id="pasteText" rows="9" placeholder="Jane Doe&#10;123 Oak Street&#10;Springfield, IL 62704&#10;&#10;Bob Jones&#10;9 Elm Road&#10;Portland, OR 97201"></textarea>
+      <div class="btns"><button type="button" class="btn primary" id="pasteGo">Add these addresses</button><button type="button" class="btn" id="pasteCancel">Cancel</button></div>
+    </div>
+    <div id="contactHelp" class="help" hidden></div>
+    <div id="batches" class="batches"></div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" data-step="4" aria-labelledby="h4s" hidden>
+    <div class="buddy"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg><p class="bubble" id="bubble4">Tick the people who should get an envelope. Tap Fix to change anything. I've flagged any address that looks incomplete.</p></div>
+    <h2 id="h4s">Step 4: Check and choose</h2>
+    <div class="toolbar">
+      <label class="search"><span class="sr">Search</span><input id="search" type="search" placeholder="Search names or towns"></label>
+      <button type="button" class="btn" id="selAll">Tick all</button>
+      <button type="button" class="btn" id="selNone">Untick all</button>
+      <label class="sortby">Sort <select id="sort"><option value="added">As added</option><option value="last">Last name A to Z</option><option value="first">First name A to Z</option><option value="zip">ZIP code</option></select></label>
+      <button type="button" class="btn" id="dupBtn" hidden></button>
+    </div>
+    <p id="countLine" class="count" aria-live="polite"></p>
+    <ul id="list" class="list"></ul>
+    <div id="emptyList" class="empty" hidden>
+      <p>No addresses yet.</p>
+      <button type="button" class="btn primary" data-go="3">Add addresses</button>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" data-step="5" aria-labelledby="h5s" hidden>
+    <div class="buddy"><svg viewBox="0 0 200 170" aria-hidden="true"><use href="#mascot"/></svg><p class="bubble" id="bubble5">Almost done! Try one on plain paper first, hold it against an envelope, and then print the real thing.</p></div>
+    <h2 id="h5s">Step 5: Print</h2>
+    <div class="printgrid">
+      <div>
+        <div id="preview5" class="preview"></div>
+        <div class="pager"><button type="button" class="btn" id="prevEnv" aria-label="Previous envelope">Back</button><span id="pageNo"></span><button type="button" class="btn" id="nextEnv" aria-label="Next envelope">Next</button></div>
+      </div>
+      <div class="printside">
+        <button type="button" class="btn big primary" id="printAll"><svg class="ic" aria-hidden="true"><use href="#i-print"/></svg><span id="printAllText">Print</span></button>
+        <button type="button" class="btn" id="printTest">Print a test on plain paper</button>
+        <div class="export">
+          <h3>Save your address list</h3>
+          <p class="small">Keep a copy of your updated names and addresses to use next time or in another program. The file is made on this device and saved to it.</p>
+          <label>File type
+            <select id="expFmt">
+              <option value="xlsx">Excel spreadsheet (.xlsx)</option>
+              <option value="csv">CSV, for Gmail, Outlook and most programs (.csv)</option>
+              <option value="docx">Word document (.docx)</option>
+              <option value="vcf">Contact cards for iPhone, Mac and Android (.vcf)</option>
+              <option value="txt">Plain text (.txt)</option>
+            </select>
+          </label>
+          <div class="kind" role="radiogroup" aria-label="Which addresses">
+            <label class="pill"><input type="radio" name="expWhich" value="on" checked> Only the ticked ones</label>
+            <label class="pill"><input type="radio" name="expWhich" value="all"> All addresses</label>
+          </div>
+          <button type="button" class="btn" id="expGo">Save the list</button>
+        </div>
+        <div class="tips" id="tips"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="nav">
+  <button type="button" class="btn" id="back">Back</button>
+  <span id="stepOf" class="small"></span>
+  <button type="button" class="btn primary" id="next">Next</button>
+</footer>
+
+<div class="foot">
+  <label class="switch"><input type="checkbox" id="remember"> <span>Remember my addresses on this device for next time</span></label>
+  <button type="button" class="btn danger" id="eraseAll">Erase everything</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="editDlg" aria-labelledby="editTitle">
+  <form method="dialog" id="editForm" class="fields">
+    <h2 id="editTitle">Fix this address</h2>
+    <label>Name <input id="e_name" autocomplete="off"></label>
+    <label>Company or extra line (optional) <input id="e_org" autocomplete="off"></label>
+    <label>Street address <input id="e_street1" autocomplete="off"></label>
+    <label>Apartment, suite (optional) <input id="e_street2" autocomplete="off"></label>
+    <div class="row3">
+      <label>City <input id="e_city" autocomplete="off"></label>
+      <label>State <input id="e_state" autocomplete="off" maxlength="20"></label>
+      <label>ZIP code <input id="e_zip" autocomplete="off"></label>
+    </div>
+    <p class="ziphelp">Don't know the ZIP code? <a href="https://tools.usps.com/zip-code-lookup.htm?byaddress" target="_blank" rel="noopener noreferrer" id="zipLink">Look it up on the Post Office website</a>. It opens in a new tab; type the street, city and state there, then come back and fill in the ZIP code here.</p>
+    <label>Country (leave empty for USA) <input id="e_country" autocomplete="off"></label>
+    <div class="btns"><button type="submit" class="btn primary" value="save">Save</button><button type="submit" class="btn" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="askDlg" aria-labelledby="askTitle">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <div class="btns"><button type="button" class="btn danger" id="askYes"></button><button type="button" class="btn" id="askNo">No, go back</button></div>
+</dialog>
+
+<dialog id="setupDlg" aria-labelledby="setupTitle">
+  <h2 id="setupTitle">One quick printer check</h2>
+  <p>Websites aren't allowed to change your printer's settings, so when the print window opens, please choose these:</p>
+  <ol class="setup" id="setupList"></ol>
+  <label class="switch"><input type="checkbox" id="setupSkip"> <span>I've got it. Don't show this again today.</span></label>
+  <div class="btns"><button type="button" class="btn primary" id="setupGo">Open the print window</button><button type="button" class="btn" id="setupNo">Cancel</button></div>
+</dialog>
+
+<div id="printArea" aria-hidden="true"></div>
+<style id="pageStyle"></style>
+
+<script src="config.js"></script>
+<script src="parse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
